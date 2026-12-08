@@ -1,0 +1,14 @@
+services:
+  build:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: build
+
+  play:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: play
+    ports:
+      - "8000:8000"

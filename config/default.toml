@@ -1,0 +1,6 @@
+# Default run settings for ocr-livive-net evaluation and local serving.
+
+data_dir = "data"
+seed = 0
+port = 8000
+classifiers = ["centroid", "knn", "perceptron", "mlp"]
