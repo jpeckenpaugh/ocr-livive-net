@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://www.livive.net/">
-    <strong>Livive.net</strong> — interactive portfolio of games, AI/ML, vision, language, and dev tools
+    <img src="docs/assets/livive-banner.png" alt="Livive.net" />
   </a>
 </p>
 
@@ -9,6 +9,8 @@
 Browser-native OCR from scratch in WebAssembly. Four transparent classifiers (Centroid, k-NN, Perceptron, hand-written MLP), zero ML dependencies, and paper-and-pencil auditable arithmetic.
 
 **▶ [Try it live](https://ocr.livive.net)**
+
+[![ocr-livive-net demo](docs/assets/demos/latest/demo.gif)](https://ocr.livive.net/)
 
 ## Quick Start
 
