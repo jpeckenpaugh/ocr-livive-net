@@ -25,8 +25,9 @@ model, and watch four classifiers vote in real time.
 ## What it is
 
 - **Four classifiers, one page.** Centroid (~77%), 3-NN (~92%), perceptron
-  (~88%), and a hand-written 784→32→10 MLP (~93%) train on 10,000 MNIST images
-  and score on 1,000.
+  (~88%), and a hand-written 784→64→10 MLP (~94%) train on 10,000 MNIST images
+  and score on 1,000. The MLP width is the fixed compile-time constant
+  `HIDDEN = 64` in `src/mlp.rs` (no width presets).
 - **Zero ML dependencies.** Only `wasm-bindgen` and `serde` at the JS boundary;
   every distance, vote, and gradient is inspectable arithmetic.
 - **MNIST-grade preprocessing.** Bounding box, box filter to 20×20, and
@@ -42,6 +43,7 @@ model, and watch four classifiers vote in real time.
 make check        # fmt + clippy + tests + JS syntax check
 make test         # run the Rust test suite
 make eval         # native train + test accuracy via config/default.toml
+make eval-onnx    # ONNX checker + Rust/ONNX parity on 200 held-out samples (needs uv)
 make wasm         # build the wasm package into pkg/
 make serve        # serve the app at http://localhost:8000/
 ```

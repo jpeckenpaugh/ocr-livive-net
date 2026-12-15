@@ -1,6 +1,7 @@
-# Default run settings for ocr-livive-net evaluation and local serving.
+# Run settings for the native evaluation example (examples/eval.rs) only.
+# Model architecture is fixed in source (for the MLP, mlp::HIDDEN = 64); this
+# file does not configure the browser app or the local server port.
 
 data_dir = "data"
 seed = 0
-port = 8000
 classifiers = ["centroid", "knn", "perceptron", "mlp"]

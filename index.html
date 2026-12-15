@@ -316,7 +316,7 @@
         </div>
         <div class="export-card">
           <h3>k-NN (k=3)</h3>
-          <p class="meta">TopK on Euclidean distance</p>
+          <p class="meta">TopK + majority vote (limit 10,000 samples)</p>
           <button class="btn btn-primary onnx-dl-btn" data-method="knn" type="button">Download knn.onnx</button>
         </div>
         <div class="export-card">
@@ -345,6 +345,22 @@ outputs = session.run(None, {"input_pixels": dummy_input})
 probabilities = outputs[0]  # shape: [1, num_classes]
 predicted_idx = np.argmax(probabilities)
 print("Predicted class index:", predicted_idx)</code></pre>
+      <p class="meta">
+        Input contract (all four exports): <code>input_pixels</code> is float32 of shape
+        <code>[1, 784]</code> — one row-major 28×28 image with raw pixel values 0..255, the
+        same bytes passed to the in-browser <code>predict</code>. Batch sizes above 1,
+        NCHW <code>[1,1,28,28]</code>, RGBA canvases, and images that were not preprocessed
+        to 28×28 are unsupported. Perceptron and MLP divide by 255 inside the graph;
+        centroid and kNN consume raw 0..255 values, so do not pre-scale inputs.
+      </p>
+      <p class="meta">
+        Outputs: perceptron and MLP return <code>probabilities [1, C]</code> (argmax);
+        centroid returns <code>distances [1, C]</code> (argmin); kNN returns
+        <code>class_scores [1, C]</code>, <code>prediction [1]</code> (int64), and
+        <code>neighbor_labels [1, 3]</code> (int64). <code>C</code> is the number of
+        classes in the trained model (10 digits, 26 letters, 36 alphanumeric). kNN export
+        embeds the full training set and is limited to 10,000 samples.
+      </p>
     </div>
   </section>
 

@@ -1,0 +1,5 @@
+# Dev/CI-only tools for scripts/verify_onnx.py (Python 3.12).
+# The Rust crate itself keeps zero ML/ONNX dependencies.
+numpy==2.5.5
+onnx==1.23.2
+onnxruntime==1.32.0
